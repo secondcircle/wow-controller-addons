@@ -43,7 +43,7 @@ local DEFAULTS = {
 	items = true,             -- helpful items (bandages...) use the soft target
 	macros = true,            -- macros with helpful /cast or /use lines use the soft target
 	-- spells that go to the soft target even when your real target is friendly
-	always = "dispel magic, cure disease, abolish disease, purify, cleanse, remove curse, remove lesser curse, cure poison, abolish poison",
+	always = "dispel magic, cure disease, abolish disease, purify, cleanse, remove curse, remove lesser curse, cure poison, abolish poison, penance",
 	hardBorder = false,       -- show Blizzard's border on your real target's party frame
 	borderColor = "ffffd100", -- soft target border colour (aarrggbb)
 	borderSize = 3,           -- soft target border thickness
@@ -621,7 +621,7 @@ local OPTIONS = {
 	{ key = "outsiderWins", cmd = "outsider", type = "bool", name = "Friendly target outside your group beats the soft target",
 		tip = "On: while your real target is a friendly player or NPC who is not in your party or raid, every helpful spell (dispels too) goes to them. Targeting yourself counts as well." },
 	{ key = "always", cmd = "always", type = "text", name = "Spells that always use the soft target",
-		tip = "Spell names separated by commas (\"none\" for no spells). These go to the soft target even while your real target is friendly." },
+		tip = "Spell names separated by commas (\"none\" for no spells). These go to the soft target whatever your real target is (friendly or enemy)." },
 	{ key = "softSelf", cmd = "self", type = "bool", name = "Soft-pick yourself",
 		tip = "Off: LB + self targets you normally." },
 	{ key = "softPet", cmd = "pet", type = "bool", name = "Soft-pick your pet",
