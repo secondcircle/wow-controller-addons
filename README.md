@@ -85,7 +85,7 @@ With raid-style party frames you are in the centre of the diamond. With the stan
 ## Good to know
 
 - **Combat:** the game does not let addons move party frames or change secure settings in combat. Changes you make in combat apply when the fight ends.
-- **SoftTarget affects spells, items and macros on the gamepad action bars.** In a macro, `/cast` and `/use` lines with a helpful spell or item are sent to the soft target; lines that already have `[conditions]`, and `/castsequence`, are left as written. Assist (target of target) and the raid marker button are left alone.
+- **SoftTarget affects spells, items and macros on the gamepad action bars.** In a macro, `/cast` and `/use` lines with a helpful spell or item are sent to the soft target; lines that already have `[conditions]`, and `/castsequence`, are left as written. To send any line to the soft target, write `@softfriend` as its unit, e.g. `/cast [mod:alt,@softfriend] Levitate` (with no soft target picked, it goes to the game's own soft-friend target). Assist (target of target) and the raid marker button are left alone.
 - **SoftTarget's soft target is used at the press**, not when the cast lands. With sticky off, a press that fails (out of range, no mana) still uses it up. That is a limit of what the game allows.
 - If you ever see an "action blocked" message, turn these addons off first to check whether they are the cause, and please open an issue.
 

@@ -352,7 +352,15 @@ local function SoftMacro(body, always)
 	for line in (body .. "\n"):gmatch("(.-)\r?\n") do
 		local cmd, rest = line:match("^%s*(/%a+)%s+(.+)$")
 		local c = cmd and cmd:lower()
-		if (c == "/cast" or c == "/use") and rest:sub(1, 1) ~= "[" and not rest:find(";", 1, true) then
+		-- 1.6.0: "@softfriend" anywhere in a line (e.g. "/cast [mod:alt,@softfriend] Levitate")
+		-- is swapped for your soft target, whatever the spell or conditions. With no soft
+		-- target it stays "@softfriend", the game's own soft-friend unit.
+		local s, e = line:lower():find("@softfriend", 1, true)
+		if s and not line:sub(e + 1, e + 1):match("[%w_]") then
+			line = line:sub(1, s - 1) .. "@SOFTUNIT" .. line:sub(e + 1)
+			changed = changed + 1
+			forced = true
+		elseif (c == "/cast" or c == "/use") and rest:sub(1, 1) ~= "[" and not rest:find(";", 1, true) then
 			local isAlways = always and always[PlainName(rest):lower()]
 			if isAlways or HelpfulName(c, rest) then
 				line = cmd .. " [@SOFTUNIT] " .. rest
